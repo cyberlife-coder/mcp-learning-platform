@@ -34,18 +34,31 @@ export default function Module() {
   const moduleId = params?.id ? parseInt(params.id) : 1;
 
   useEffect(() => {
-    // Simuler le chargement des données du module
-    const data: ModuleData = {
-      id: moduleId,
-      title: getModuleTitle(moduleId),
-      level: getModuleLevel(moduleId),
-      duration: getModuleDuration(moduleId),
-      description: getModuleDescription(moduleId),
-      objectives: getModuleObjectives(moduleId),
-      content: getModuleContent(moduleId)
-    };
-    setModuleData(data);
-    setProgress(0);
+    // Charger les données du module depuis JSON
+    fetch('/modules/modules-data.json')
+      .then(res => res.json())
+      .then(data => {
+        const module = data.modules.find((m: ModuleData) => m.id === moduleId);
+        if (module) {
+          setModuleData(module);
+          setProgress(0);
+        }
+      })
+      .catch(err => {
+        console.error('Erreur chargement module:', err);
+        // Fallback sur données statiques
+        const data: ModuleData = {
+          id: moduleId,
+          title: getModuleTitle(moduleId),
+          level: getModuleLevel(moduleId),
+          duration: getModuleDuration(moduleId),
+          description: getModuleDescription(moduleId),
+          objectives: getModuleObjectives(moduleId),
+          content: getModuleContent(moduleId)
+        };
+        setModuleData(data);
+        setProgress(0);
+      });
   }, [moduleId]);
 
   const handlePrevious = () => {

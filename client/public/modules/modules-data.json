@@ -1,0 +1,111 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Introduction au MCP",
+      "level": "Débutant",
+      "duration": "15 min",
+      "description": "Découvrez les bases du Model Context Protocol et son rôle dans l'écosystème IA",
+      "objectives": [
+        "Comprendre ce qu'est le MCP et son rôle",
+        "Identifier les problèmes que MCP résout",
+        "Visualiser l'architecture globale",
+        "Connaître les cas d'usage principaux"
+      ],
+      "content": [
+        {
+          "title": "Qu'est-ce que le MCP ?",
+          "text": "Le Model Context Protocol (MCP) est un standard open-source pour connecter les applications IA aux systèmes externes.\n\nPensez au MCP comme un port USB-C pour les applications IA. Tout comme USB-C fournit une façon standardisée de connecter des appareils électroniques, MCP fournit une façon standardisée de connecter les applications IA aux systèmes externes.\n\nLes applications IA comme Claude ou ChatGPT peuvent ainsi se connecter à :\n• Sources de données (fichiers locaux, bases de données)\n• Outils (moteurs de recherche, calculatrices)\n• Workflows (prompts spécialisés)"
+        },
+        {
+          "title": "Cas d'usage concrets",
+          "text": "Voici quelques exemples de ce que MCP peut permettre :\n\n1. **Agents personnalisés** : Un agent peut accéder à votre Google Calendar et Notion, agissant comme un assistant IA personnalisé.\n\n2. **Développement assisté** : Claude Code peut générer une application web complète à partir d'un design Figma.\n\n3. **Analyse d'entreprise** : Des chatbots d'entreprise peuvent se connecter à plusieurs bases de données pour analyser les données via chat.\n\n4. **Création 3D** : Des modèles IA peuvent créer des designs 3D sur Blender et les imprimer via une imprimante 3D."
+        },
+        {
+          "title": "Pourquoi MCP est important",
+          "text": "Les bénéfices du MCP varient selon votre rôle :\n\n**Pour les développeurs** :\n• Réduit le temps de développement et la complexité\n• Évite de réinventer la roue pour chaque intégration\n• Fournit un standard éprouvé et documenté\n\n**Pour les applications IA** :\n• Accès à un écosystème de sources de données et d'outils\n• Amélioration des capacités et de l'expérience utilisateur\n• Interopérabilité avec d'autres systèmes\n\n**Pour les utilisateurs finaux** :\n• Applications IA plus capables\n• Accès sécurisé à vos données personnelles\n• Actions automatisées en votre nom quand nécessaire"
+        },
+        {
+          "title": "Architecture simplifiée",
+          "text": "Le MCP suit une architecture client-serveur simple :\n\n**MCP Host** (Application IA)\n    ↓\n**MCP Client** (Connecteur)\n    ↓\n**MCP Server** (Fournisseur de contexte)\n\nL'application IA (host) crée un client pour chaque serveur auquel elle se connecte. Chaque client maintient une connexion dédiée 1:1 avec son serveur correspondant.\n\nCette architecture permet à une application IA de se connecter simultanément à plusieurs sources de données et outils différents."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "À quoi peut-on comparer le MCP ?",
+          "options": [
+            "Un port USB-C pour les applications IA",
+            "Un langage de programmation",
+            "Une base de données",
+            "Un framework web"
+          ],
+          "correct": 0
+        },
+        {
+          "question": "Quel est le principal avantage du MCP pour les développeurs ?",
+          "options": [
+            "Il permet de créer des sites web",
+            "Il réduit le temps de développement et la complexité",
+            "Il remplace Python",
+            "Il génère du code automatiquement"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Architecture et concepts fondamentaux",
+      "level": "Débutant",
+      "duration": "20 min",
+      "description": "Comprenez l'architecture client-serveur et les composants principaux du MCP",
+      "objectives": [
+        "Comprendre les trois participants (Host, Client, Server)",
+        "Distinguer les deux couches (Data, Transport)",
+        "Identifier les primitives principales",
+        "Visualiser le flux de communication"
+      ],
+      "content": [
+        {
+          "title": "Les trois participants",
+          "text": "MCP repose sur trois acteurs principaux :\n\n**1. MCP Host**\nL'application IA qui coordonne et gère un ou plusieurs clients MCP. Exemples : Claude Desktop, Visual Studio Code, ChatGPT.\n\n**2. MCP Client**\nComposant qui maintient une connexion vers un serveur MCP et obtient du contexte pour le host. Un client par serveur (relation 1:1).\n\n**3. MCP Server**\nProgramme qui fournit du contexte aux clients MCP. Peut s'exécuter localement (STDIO) ou à distance (HTTP).\n\nExemple concret : Visual Studio Code (host) crée un client pour se connecter au serveur Sentry, puis crée un autre client pour se connecter au serveur filesystem local."
+        },
+        {
+          "title": "Architecture en couches",
+          "text": "MCP est organisé en deux couches distinctes :\n\n**Data Layer (Couche de données)**\n• Protocole basé sur JSON-RPC 2.0\n• Définit la structure et la sémantique des messages\n• Gère le cycle de vie (initialisation, négociation, terminaison)\n• Implémente les primitives (tools, resources, prompts)\n\n**Transport Layer (Couche de transport)**\n• Gère les canaux de communication\n• Établit les connexions\n• Authentification et sécurité\n• Deux mécanismes : STDIO (local) et HTTP (distant)\n\nConceptuellement, la couche de données est interne, la couche de transport est externe."
+        },
+        {
+          "title": "Les primitives serveur",
+          "text": "Les serveurs MCP peuvent exposer trois types de primitives :\n\n**1. Tools (Outils)**\nFonctions exécutables que les applications IA peuvent invoquer pour effectuer des actions.\nExemples : opérations fichiers, appels API, requêtes base de données\nMéthodes : tools/list, tools/call\n\n**2. Resources (Ressources)**\nSources de données fournissant information contextuelle.\nExemples : contenus fichiers, schémas BDD, réponses API\nMéthodes : resources/list, resources/read\n\n**3. Prompts (Prompts)**\nTemplates réutilisables pour structurer interactions avec LLM.\nExemples : prompts système, exemples few-shot\nMéthodes : prompts/list, prompts/get"
+        },
+        {
+          "title": "Les primitives client",
+          "text": "Les clients MCP peuvent exposer des primitives pour enrichir les interactions :\n\n**1. Sampling**\nPermet aux serveurs de demander des complétions LLM au client.\nUtile pour rester indépendant du modèle.\nMéthode : sampling/complete\n\n**2. Elicitation**\nPermet aux serveurs de demander informations additionnelles aux utilisateurs.\nUtile pour confirmation d'actions.\nMéthode : elicitation/request\n\n**3. Logging**\nPermet aux serveurs d'envoyer logs aux clients pour debug/monitoring.\n\nCes primitives permettent aux serveurs de construire des interactions plus riches sans dépendre d'un modèle IA spécifique."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Combien de clients MCP un host crée-t-il pour chaque serveur ?",
+          "options": [
+            "Aucun",
+            "Un seul (relation 1:1)",
+            "Plusieurs",
+            "Cela dépend du serveur"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Quelle couche gère le protocole JSON-RPC 2.0 ?",
+          "options": [
+            "Transport Layer",
+            "Data Layer",
+            "Application Layer",
+            "Network Layer"
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  ]
+}
+
