@@ -69,27 +69,31 @@
       "duration": "25 min",
       "description": "Maîtrisez le protocole de communication JSON-RPC 2.0 utilisé par MCP",
       "objectives": [
-        "Objectif 1 du module 3",
-        "Objectif 2 du module 3",
-        "Objectif 3 du module 3",
-        "Objectif 4 du module 3"
+        "Comprendre la structure des messages JSON-RPC",
+        "Distinguer les requêtes, réponses et notifications",
+        "Identifier les types d'erreurs possibles",
+        "Savoir construire des messages valides"
       ],
       "content": [
         {
-          "title": "Introduction au module 3",
-          "text": "Bienvenue dans le module 3 : Le protocole JSON-RPC 2.0.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Introduction à JSON-RPC 2.0",
+          "text": "JSON-RPC 2.0 est un protocole d'appel de procédure distante (RPC) léger et sans état. Il définit comment structurer les messages entre client et serveur.\n\n**Caractéristiques principales** :\n• Format JSON pour tous les messages\n• Protocole sans état (stateless)\n• Support des appels synchrones et asynchrones\n• Gestion d'erreurs standardisée\n• Notifications (messages sans réponse attendue)\n\nMCP utilise JSON-RPC 2.0 comme base de sa couche de données (Data Layer) pour assurer l'interopérabilité et la simplicité d'implémentation."
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Structure d'une requête",
+          "text": "Une requête JSON-RPC contient quatre champs obligatoires :\n\n**Exemple de requête** :\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"echo\",\n    \"arguments\": {\"message\": \"Hello\"}\n  },\n  \"id\": 1\n}\n\n**Champs** :\n• jsonrpc : Toujours \"2.0\" (version du protocole)\n• method : Nom de la méthode à invoquer\n• params : Paramètres (objet ou tableau, optionnel)\n• id : Identifiant unique (nombre ou chaîne)\n\nL'id permet de corréler les réponses aux requêtes dans un environnement asynchrone."
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Structure d'une réponse",
+          "text": "Une réponse JSON-RPC contient soit un résultat, soit une erreur (jamais les deux) :\n\n**Réponse réussie** :\n{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"content\": [{\"type\": \"text\", \"text\": \"Echo: Hello\"}]\n  },\n  \"id\": 1\n}\n\n**Réponse d'erreur** :\n{\n  \"jsonrpc\": \"2.0\",\n  \"error\": {\n    \"code\": -32601,\n    \"message\": \"Method not found\",\n    \"data\": \"Additional error info\"\n  },\n  \"id\": 1\n}\n\nL'id de la réponse correspond toujours à l'id de la requête. Le champ data dans l'erreur est optionnel."
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Notifications et codes d'erreur",
+          "text": "**Notifications** : Messages sans réponse attendue (pas d'id)\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"notifications/progress\",\n  \"params\": {\"progress\": 50, \"total\": 100}\n}\n\n**Codes d'erreur standards JSON-RPC** :\n• -32700 : Parse error (JSON invalide)\n• -32600 : Invalid Request (requête malformée)\n• -32601 : Method not found\n• -32602 : Invalid params\n• -32603 : Internal error\n• -32000 à -32099 : Erreurs définies par le serveur\n\n**Codes d'erreur spécifiques MCP** :\nMCP définit des codes additionnels pour ses besoins (ex: timeout, resource not found, etc.)"
+        },
+        {
+          "title": "Batch requests et bonnes pratiques",
+          "text": "**Batch requests** : Envoi de plusieurs requêtes en une seule fois\n[\n  {\"jsonrpc\": \"2.0\", \"method\": \"tools/list\", \"id\": 1},\n  {\"jsonrpc\": \"2.0\", \"method\": \"resources/list\", \"id\": 2}\n]\n\n**Bonnes pratiques** :\n• Toujours valider le champ jsonrpc\n• Utiliser des ids uniques et traçables\n• Gérer les timeouts côté client\n• Logger les erreurs pour debugging\n• Ne jamais exposer d'informations sensibles dans les messages d'erreur\n• Utiliser des notifications pour les événements qui ne nécessitent pas de réponse"
         }
       ]
     },
@@ -100,27 +104,31 @@
       "duration": "20 min",
       "description": "Apprenez les mécanismes de transport STDIO et HTTP",
       "objectives": [
-        "Objectif 1 du module 4",
-        "Objectif 2 du module 4",
-        "Objectif 3 du module 4",
-        "Objectif 4 du module 4"
+        "Comprendre le transport STDIO pour serveurs locaux",
+        "Maîtriser le transport HTTP/SSE pour serveurs distants",
+        "Choisir le bon transport selon le cas d'usage",
+        "Configurer les transports correctement"
       ],
       "content": [
         {
-          "title": "Introduction au module 4",
-          "text": "Bienvenue dans le module 4 : Transport Layer - STDIO et HTTP.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Transport STDIO",
+          "text": "Le transport STDIO utilise les flux standard (stdin/stdout) pour la communication entre processus.\n\n**Caractéristiques** :\n• Serveurs locaux uniquement\n• Communication bidirectionnelle\n• Pas d'authentification native\n• Faible latence\n• Idéal pour développement et outils locaux\n\n**Fonctionnement** :\n1. Le host démarre le processus serveur\n2. Messages JSON-RPC envoyés via stdin\n3. Réponses reçues via stdout\n4. Logs et debug via stderr\n\n**Avantages** : Simplicité, pas de surcharge réseau, sécurité (pas d'exposition réseau)\n**Inconvénients** : Limité aux processus locaux, pas de scalabilité"
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Configuration STDIO",
+          "text": "**Exemple de configuration pour Claude Desktop** :\n\n{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path/to/allowed/files\"]\n    },\n    \"python-server\": {\n      \"command\": \"python\",\n      \"args\": [\"server.py\"],\n      \"env\": {\n        \"API_KEY\": \"secret\"\n      }\n    }\n  }\n}\n\n**Points importants** :\n• command : Exécutable à lancer\n• args : Arguments passés au processus\n• env : Variables d'environnement\n• Le serveur doit lire stdin et écrire sur stdout"
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Transport HTTP avec SSE",
+          "text": "Le transport HTTP utilise Server-Sent Events (SSE) pour les messages du serveur vers le client.\n\n**Architecture** :\n• POST /message : Client → Serveur (requêtes)\n• GET /sse : Serveur → Client (notifications)\n\n**Caractéristiques** :\n• Serveurs distants\n• Authentification possible (Bearer token, OAuth, API keys)\n• Scalabilité horizontale\n• Compatible avec proxies et load balancers\n• Support CORS pour applications web\n\n**Avantages** : Déploiement cloud, multi-clients, monitoring centralisé\n**Inconvénients** : Latence réseau, complexité accrue, coûts d'infrastructure"
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Configuration HTTP et sécurité",
+          "text": "**Exemple de configuration HTTP** :\n\n{\n  \"mcpServers\": {\n    \"remote-api\": {\n      \"url\": \"https://api.example.com/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer token123\",\n        \"X-API-Key\": \"key456\"\n      }\n    }\n  }\n}\n\n**Bonnes pratiques de sécurité** :\n• Toujours utiliser HTTPS en production\n• Implémenter l'authentification (OAuth 2.0, JWT)\n• Valider les tokens côté serveur\n• Rate limiting pour éviter les abus\n• CORS configuré strictement\n• Timeouts appropriés (30s recommandé)\n• Chiffrer les données sensibles\n• Auditer les accès"
+        },
+        {
+          "title": "Choisir le bon transport",
+          "text": "**Utilisez STDIO quand** :\n• Le serveur s'exécute localement\n• Vous développez et testez\n• Vous créez des outils CLI\n• Pas besoin d'authentification\n• Latence minimale requise\n• Accès aux ressources locales (filesystem)\n\n**Utilisez HTTP quand** :\n• Le serveur est distant ou cloud\n• Authentification nécessaire\n• Plusieurs clients simultanés\n• Infrastructure web existante\n• Besoin de monitoring/logging centralisé\n• Scalabilité horizontale requise\n\n**Exemples de choix** :\n• Serveur filesystem local → STDIO\n• API météo externe → HTTP\n• Base de données cloud → HTTP\n• Outil de build local → STDIO"
         }
       ]
     },
@@ -131,27 +139,31 @@
       "duration": "25 min",
       "description": "Explorez en profondeur la primitive Tools et son fonctionnement",
       "objectives": [
-        "Objectif 1 du module 5",
-        "Objectif 2 du module 5",
-        "Objectif 3 du module 5",
-        "Objectif 4 du module 5"
+        "Comprendre le rôle des Tools dans MCP",
+        "Maîtriser la structure d'un Tool",
+        "Savoir définir des schémas d'entrée/sortie",
+        "Gérer les erreurs et cas limites"
       ],
       "content": [
         {
-          "title": "Introduction au module 5",
-          "text": "Bienvenue dans le module 5 : Primitive Tools - Théorie.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Qu'est-ce qu'un Tool ?",
+          "text": "Un Tool est une fonction exécutable que l'application IA peut invoquer pour effectuer des actions dans le monde réel.\n\n**Caractéristiques** :\n• Nom unique et descriptif\n• Description claire du comportement\n• Schéma d'entrée (paramètres) en JSON Schema\n• Schéma de sortie (résultat)\n• Gestion d'erreurs robuste\n\n**Exemples de Tools** :\n• read_file : Lire le contenu d'un fichier\n• search_web : Rechercher sur le web\n• execute_sql : Exécuter une requête SQL\n• send_email : Envoyer un email\n• create_task : Créer une tâche dans un système\n\nLes Tools permettent aux IA d'agir concrètement au-delà de la simple génération de texte."
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Structure d'un Tool",
+          "text": "Un Tool est défini par plusieurs propriétés :\n\n**Métadonnées** :\n• name : Identifiant unique (snake_case recommandé)\n• description : Explication claire et concise\n\n**Schéma d'entrée (JSON Schema)** :\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"path\": {\n      \"type\": \"string\",\n      \"description\": \"Chemin absolu du fichier\"\n    },\n    \"encoding\": {\n      \"type\": \"string\",\n      \"enum\": [\"utf-8\", \"ascii\"],\n      \"default\": \"utf-8\"\n    }\n  },\n  \"required\": [\"path\"]\n}\n\n**Implémentation** :\n• Fonction qui reçoit les paramètres validés\n• Effectue l'action demandée\n• Retourne le résultat ou lève une erreur"
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Méthodes JSON-RPC pour Tools",
+          "text": "**tools/list** : Lister les tools disponibles\n\nRequête :\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/list\",\n  \"id\": 1\n}\n\nRéponse :\n{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"tools\": [\n      {\n        \"name\": \"read_file\",\n        \"description\": \"Lit le contenu d'un fichier\",\n        \"inputSchema\": {...}\n      }\n    ]\n  },\n  \"id\": 1\n}\n\n**tools/call** : Invoquer un tool\n\nRequête :\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"read_file\",\n    \"arguments\": {\"path\": \"/tmp/file.txt\"}\n  },\n  \"id\": 2\n}"
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Format de réponse des Tools",
+          "text": "Les Tools retournent un objet avec un tableau content :\n\n{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"Contenu du fichier...\"\n      }\n    ],\n    \"isError\": false\n  },\n  \"id\": 2\n}\n\n**Types de contenu supportés** :\n• text : Texte brut\n• image : Image encodée en base64\n• resource : Référence à une resource MCP\n\n**En cas d'erreur** :\n{\n  \"content\": [\n    {\"type\": \"text\", \"text\": \"Erreur: Fichier non trouvé\"}\n  ],\n  \"isError\": true\n}"
+        },
+        {
+          "title": "Bonnes pratiques",
+          "text": "**Nommage** :\n• Utiliser snake_case (read_file, not readFile)\n• Verbes d'action clairs (read_, create_, update_, delete_)\n• Noms descriptifs et sans ambiguïté\n\n**Descriptions** :\n• Expliquer clairement ce que fait le tool\n• Mentionner les effets de bord potentiels\n• Donner des exemples d'utilisation si nécessaire\n• Préciser les permissions requises\n\n**Paramètres** :\n• Valider tous les paramètres avec JSON Schema\n• Fournir des valeurs par défaut quand approprié\n• Utiliser des types stricts\n• Documenter chaque paramètre\n• Limiter le nombre de paramètres (< 5 idéalement)\n\n**Gestion d'erreurs** :\n• Retourner des messages d'erreur clairs et actionnables\n• Utiliser isError: true pour les erreurs\n• Ne jamais exposer d'informations sensibles\n• Logger les erreurs pour debugging\n• Gérer les timeouts gracieusement"
         }
       ]
     },
@@ -162,27 +174,31 @@
       "duration": "45 min",
       "description": "Créez vos premiers serveurs MCP en Python avec FastMCP",
       "objectives": [
-        "Objectif 1 du module 6",
-        "Objectif 2 du module 6",
-        "Objectif 3 du module 6",
-        "Objectif 4 du module 6"
+        "Installer et configurer FastMCP",
+        "Créer un serveur MCP basique en Python",
+        "Implémenter des Tools avec validation",
+        "Tester et déboguer votre serveur"
       ],
       "content": [
         {
-          "title": "Introduction au module 6",
-          "text": "Bienvenue dans le module 6 : Tools - Pratique Python.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Introduction à FastMCP",
+          "text": "FastMCP est une bibliothèque Python qui simplifie la création de serveurs MCP.\n\n**Installation** :\npip install fastmcp\n\n**Caractéristiques** :\n• API simple et intuitive\n• Décorateurs Python pour définir les tools\n• Validation automatique des paramètres\n• Support STDIO et HTTP\n• Gestion d'erreurs intégrée\n• Hot reload pour le développement\n\n**Prérequis** :\n• Python 3.10+\n• Connaissance de base de Python\n• Compréhension des concepts MCP (modules 1-5)\n\nFastMCP gère automatiquement le protocole JSON-RPC 2.0, vous permettant de vous concentrer sur la logique métier."
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Premier serveur MCP en Python",
+          "text": "Créons un serveur MCP simple avec un tool d'addition :\n\nfrom fastmcp import FastMCP\n\n# Créer une instance du serveur\nmcp = FastMCP(\"Calculator Server\")\n\n@mcp.tool()\ndef add(a: float, b: float) -> float:\n    \"\"\"Additionne deux nombres.\"\"\"\n    return a + b\n\n@mcp.tool()\ndef multiply(a: float, b: float) -> float:\n    \"\"\"Multiplie deux nombres.\"\"\"\n    return a * b\n\nif __name__ == \"__main__\":\n    mcp.run()\n\n**Exécution** :\npython server.py\n\nLe serveur écoute sur stdin/stdout et attend les commandes JSON-RPC."
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Tools avec validation avancée",
+          "text": "FastMCP utilise les annotations de type Python pour la validation :\n\nfrom typing import Literal\nfrom pydantic import Field\n\n@mcp.tool()\ndef read_file(\n    path: str = Field(description=\"Chemin du fichier\"),\n    encoding: Literal[\"utf-8\", \"ascii\"] = \"utf-8\"\n) -> str:\n    \"\"\"Lit le contenu d'un fichier.\"\"\"\n    try:\n        with open(path, 'r', encoding=encoding) as f:\n            return f.read()\n    except FileNotFoundError:\n        raise ValueError(f\"Fichier non trouvé: {path}\")\n    except Exception as e:\n        raise ValueError(f\"Erreur de lecture: {str(e)}\")\n\n**Points clés** :\n• Field() pour ajouter des descriptions\n• Literal pour limiter les valeurs possibles\n• Gestion d'erreurs avec try/except\n• Lever ValueError pour les erreurs métier"
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Tools avec appels API externes",
+          "text": "Exemple de tool qui appelle une API météo :\n\nimport httpx\nfrom fastmcp import FastMCP\n\nmcp = FastMCP(\"Weather Server\")\n\n@mcp.tool()\nasync def get_weather(city: str) -> dict:\n    \"\"\"Récupère la météo pour une ville.\"\"\"\n    api_key = os.getenv(\"WEATHER_API_KEY\")\n    if not api_key:\n        raise ValueError(\"API key manquante\")\n    \n    url = f\"https://api.openweathermap.org/data/2.5/weather\"\n    params = {\"q\": city, \"appid\": api_key, \"units\": \"metric\"}\n    \n    async with httpx.AsyncClient() as client:\n        response = await client.get(url, params=params)\n        response.raise_for_status()\n        data = response.json()\n        \n        return {\n            \"temperature\": data[\"main\"][\"temp\"],\n            \"description\": data[\"weather\"][0][\"description\"],\n            \"humidity\": data[\"main\"][\"humidity\"]\n        }\n\n**Remarques** :\n• Utiliser async/await pour les I/O\n• Gérer les variables d'environnement\n• Valider les réponses API"
+        },
+        {
+          "title": "Configuration et test",
+          "text": "**Configuration pour Claude Desktop** :\n\nAjoutez dans ~/Library/Application Support/Claude/claude_desktop_config.json :\n\n{\n  \"mcpServers\": {\n    \"calculator\": {\n      \"command\": \"python\",\n      \"args\": [\"/path/to/server.py\"],\n      \"env\": {\n        \"PYTHONPATH\": \"/path/to/venv/lib/python3.11/site-packages\"\n      }\n    }\n  }\n}\n\n**Test manuel avec stdio** :\n\necho '{\"jsonrpc\":\"2.0\",\"method\":\"tools/list\",\"id\":1}' | python server.py\n\n**Debugging** :\n• Utiliser logging.debug() pour tracer\n• Les logs vont sur stderr (pas stdout)\n• Tester chaque tool isolément\n• Valider le JSON avec un linter\n\n**Bonnes pratiques** :\n• Utiliser un environnement virtuel\n• Versionner les dépendances (requirements.txt)\n• Documenter chaque tool\n• Ajouter des tests unitaires"
         }
       ]
     },
@@ -193,27 +209,31 @@
       "duration": "45 min",
       "description": "Développez des serveurs MCP professionnels en .NET Core",
       "objectives": [
-        "Objectif 1 du module 7",
-        "Objectif 2 du module 7",
-        "Objectif 3 du module 7",
-        "Objectif 4 du module 7"
+        "Configurer un projet .NET pour MCP",
+        "Utiliser ModelContextProtocol.NET",
+        "Implémenter des Tools avec attributs",
+        "Déployer un serveur MCP .NET"
       ],
       "content": [
         {
-          "title": "Introduction au module 7",
-          "text": "Bienvenue dans le module 7 : Tools - Pratique .NET.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Configuration du projet .NET",
+          "text": "Créez un nouveau projet console .NET :\n\ndotnet new console -n McpServer\ncd McpServer\ndotnet add package ModelContextProtocol.NET\n\n**Structure du projet** :\nMcpServer/\n├── Program.cs\n├── Tools/\n│   ├── MathTools.cs\n│   └── FileTools.cs\n├── McpServer.csproj\n└── appsettings.json\n\n**McpServer.csproj** :\n<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net8.0</TargetFramework>\n    <Nullable>enable</Nullable>\n  </PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include=\"ModelContextProtocol.NET\" Version=\"1.0.0\" />\n  </ItemGroup>\n</Project>"
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Serveur MCP basique en C#",
+          "text": "Créons un serveur avec des tools mathématiques :\n\nusing ModelContextProtocol;\nusing System.ComponentModel;\n\nvar builder = McpServer.CreateBuilder();\nbuilder.WithServerInfo(\"math-server\", \"1.0.0\");\n\n// Enregistrer les tools\nbuilder.AddTool(\n    \"add\",\n    \"Additionne deux nombres\",\n    async (double a, double b) => a + b\n);\n\nbuilder.AddTool(\n    \"multiply\",\n    \"Multiplie deux nombres\",\n    async (double a, double b) => a * b\n);\n\nvar server = builder.Build();\nawait server.RunAsync();\n\n**Compilation et exécution** :\ndotnet build\ndotnet run\n\nLe serveur démarre et attend les commandes sur stdin."
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Tools avec classes et attributs",
+          "text": "Approche orientée objet avec attributs :\n\nusing ModelContextProtocol;\nusing System.ComponentModel;\n\n[McpToolClass]\npublic class FileTools\n{\n    [McpTool]\n    [Description(\"Lit le contenu d'un fichier\")]\n    public async Task<string> ReadFile(\n        [Description(\"Chemin du fichier\")] string path,\n        [Description(\"Encodage\")] string encoding = \"utf-8\"\n    )\n    {\n        if (!File.Exists(path))\n            throw new FileNotFoundException($\"Fichier non trouvé: {path}\");\n        \n        return await File.ReadAllTextAsync(path, \n            Encoding.GetEncoding(encoding));\n    }\n    \n    [McpTool]\n    [Description(\"Liste les fichiers d'un répertoire\")]\n    public string[] ListFiles(\n        [Description(\"Chemin du répertoire\")] string directory\n    )\n    {\n        if (!Directory.Exists(directory))\n            throw new DirectoryNotFoundException();\n        \n        return Directory.GetFiles(directory);\n    }\n}\n\n**Enregistrement** :\nbuilder.AddToolClass<FileTools>();"
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Tools avec appels HTTP",
+          "text": "Exemple avec HttpClient pour appeler une API :\n\nusing System.Net.Http.Json;\n\n[McpToolClass]\npublic class WeatherTools\n{\n    private readonly HttpClient _httpClient;\n    private readonly string _apiKey;\n    \n    public WeatherTools(HttpClient httpClient, \n                        IConfiguration config)\n    {\n        _httpClient = httpClient;\n        _apiKey = config[\"WeatherApiKey\"] \n            ?? throw new InvalidOperationException(\"API key manquante\");\n    }\n    \n    [McpTool]\n    [Description(\"Récupère la météo pour une ville\")]\n    public async Task<WeatherData> GetWeather(string city)\n    {\n        var url = $\"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={_apiKey}&units=metric\";\n        \n        var response = await _httpClient.GetFromJsonAsync<OpenWeatherResponse>(url);\n        \n        return new WeatherData\n        {\n            Temperature = response.Main.Temp,\n            Description = response.Weather[0].Description,\n            Humidity = response.Main.Humidity\n        };\n    }\n}\n\n**Configuration avec DI** :\nbuilder.Services.AddHttpClient();\nbuilder.Services.AddSingleton<WeatherTools>();"
+        },
+        {
+          "title": "Déploiement et configuration",
+          "text": "**Publication de l'application** :\n\ndotnet publish -c Release -r win-x64 --self-contained\ndotnet publish -c Release -r linux-x64 --self-contained\ndotnet publish -c Release -r osx-arm64 --self-contained\n\n**Configuration Claude Desktop (Windows)** :\n\n%APPDATA%\\Claude\\claude_desktop_config.json :\n\n{\n  \"mcpServers\": {\n    \"dotnet-server\": {\n      \"command\": \"C:\\\\path\\\\to\\\\McpServer.exe\",\n      \"env\": {\n        \"WeatherApiKey\": \"your-api-key\"\n      }\n    }\n  }\n}\n\n**Bonnes pratiques** :\n• Utiliser l'injection de dépendances\n• Configurer le logging (Serilog, NLog)\n• Valider les entrées avec DataAnnotations\n• Gérer les exceptions globalement\n• Utiliser async/await partout\n• Tester avec xUnit ou NUnit\n• Documenter avec XML comments\n• Versionner avec Git"
         }
       ]
     },
@@ -224,27 +244,31 @@
       "duration": "40 min",
       "description": "Implémentez des Resources pour exposer des données contextuelles",
       "objectives": [
-        "Objectif 1 du module 8",
-        "Objectif 2 du module 8",
-        "Objectif 3 du module 8",
-        "Objectif 4 du module 8"
+        "Comprendre le rôle des Resources",
+        "Différencier Resources et Tools",
+        "Implémenter des Resources en Python et .NET",
+        "Gérer les URIs et les templates"
       ],
       "content": [
         {
-          "title": "Introduction au module 8",
-          "text": "Bienvenue dans le module 8 : Primitive Resources.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Qu'est-ce qu'une Resource ?",
+          "text": "Une Resource est une source de données que l'application IA peut lire pour obtenir du contexte.\n\n**Différence avec Tools** :\n• **Tools** : Actions (écriture, modification, exécution)\n• **Resources** : Données (lecture seule, contexte)\n\n**Caractéristiques** :\n• URI unique (ex: file:///path/to/file.txt)\n• Type MIME (text/plain, application/json, etc.)\n• Contenu textuel ou binaire\n• Peut être statique ou dynamique\n• Support des templates d'URI\n\n**Exemples de Resources** :\n• Contenu d'un fichier\n• Schéma d'une base de données\n• Documentation d'une API\n• Logs d'application\n• Configuration système\n\nLes Resources permettent à l'IA d'accéder à des informations sans exécuter d'actions."
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Structure et méthodes",
+          "text": "**resources/list** : Lister les resources disponibles\n\nRequête :\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"resources/list\",\n  \"id\": 1\n}\n\nRéponse :\n{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"resources\": [\n      {\n        \"uri\": \"file:///logs/app.log\",\n        \"name\": \"Application Logs\",\n        \"description\": \"Logs de l'application\",\n        \"mimeType\": \"text/plain\"\n      }\n    ]\n  },\n  \"id\": 1\n}\n\n**resources/read** : Lire une resource\n\nRequête :\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"resources/read\",\n  \"params\": {\"uri\": \"file:///logs/app.log\"},\n  \"id\": 2\n}"
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Resources en Python",
+          "text": "Implémentation avec FastMCP :\n\nfrom fastmcp import FastMCP\nimport json\n\nmcp = FastMCP(\"Data Server\")\n\n@mcp.resource(\"config://app\")\ndef get_config() -> str:\n    \"\"\"Configuration de l'application.\"\"\"\n    config = {\n        \"version\": \"1.0.0\",\n        \"database\": \"postgresql://localhost/mydb\",\n        \"features\": [\"auth\", \"api\", \"admin\"]\n    }\n    return json.dumps(config, indent=2)\n\n@mcp.resource(\"file://{path}\")\ndef read_file(path: str) -> str:\n    \"\"\"Lit un fichier (template URI).\"\"\"\n    with open(path, 'r') as f:\n        return f.read()\n\n@mcp.resource(\"db://schema\")\ndef get_db_schema() -> str:\n    \"\"\"Schéma de la base de données.\"\"\"\n    # Récupérer depuis la BDD\n    return \"CREATE TABLE users (id INT, name VARCHAR(100))...\"\n\n**Points clés** :\n• @mcp.resource() pour déclarer\n• URI avec ou sans template\n• Retourner du texte ou JSON"
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Resources en .NET",
+          "text": "Implémentation en C# :\n\nusing ModelContextProtocol;\n\n[McpResourceClass]\npublic class DataResources\n{\n    [McpResource(\"config://app\")]\n    [Description(\"Configuration de l'application\")]\n    public async Task<string> GetConfig()\n    {\n        var config = new\n        {\n            Version = \"1.0.0\",\n            Database = \"postgresql://localhost/mydb\",\n            Features = new[] { \"auth\", \"api\", \"admin\" }\n        };\n        return JsonSerializer.Serialize(config, \n            new JsonSerializerOptions { WriteIndented = true });\n    }\n    \n    [McpResource(\"file://{path}\")]\n    [Description(\"Lit un fichier\")]\n    public async Task<ResourceContent> ReadFile(string path)\n    {\n        if (!File.Exists(path))\n            throw new FileNotFoundException();\n        \n        var content = await File.ReadAllTextAsync(path);\n        return new ResourceContent\n        {\n            Uri = $\"file://{path}\",\n            MimeType = \"text/plain\",\n            Text = content\n        };\n    }\n}\n\n**Enregistrement** :\nbuilder.AddResourceClass<DataResources>();"
+        },
+        {
+          "title": "Templates d'URI et bonnes pratiques",
+          "text": "**Templates d'URI** permettent des Resources dynamiques :\n\n• file://{path} → file:///home/user/doc.txt\n• db://{table}/schema → db://users/schema\n• api://{endpoint} → api://v1/customers\n\n**Implémentation Python** :\n@mcp.resource(\"db://{table}/schema\")\ndef get_table_schema(table: str) -> str:\n    # Valider le nom de table\n    if not table.isalnum():\n        raise ValueError(\"Nom de table invalide\")\n    # Récupérer le schéma\n    return f\"Schema for {table}...\"\n\n**Bonnes pratiques** :\n• Utiliser des URIs descriptives et cohérentes\n• Préfixer par le type (file://, db://, api://)\n• Valider les paramètres des templates\n• Limiter la taille des données retournées\n• Cacher les données fréquemment accédées\n• Documenter chaque resource\n• Gérer les permissions d'accès\n• Retourner le bon MIME type\n• Logger les accès pour audit"
         }
       ]
     },
@@ -255,27 +279,31 @@
       "duration": "40 min",
       "description": "Créez des Prompts réutilisables pour structurer les interactions",
       "objectives": [
-        "Objectif 1 du module 9",
-        "Objectif 2 du module 9",
-        "Objectif 3 du module 9",
-        "Objectif 4 du module 9"
+        "Comprendre l'utilité des Prompts MCP",
+        "Créer des templates de prompts",
+        "Utiliser les arguments dynamiques",
+        "Implémenter des prompts en Python et .NET"
       ],
       "content": [
         {
-          "title": "Introduction au module 9",
-          "text": "Bienvenue dans le module 9 : Primitive Prompts.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Qu'est-ce qu'un Prompt MCP ?",
+          "text": "Un Prompt est un template réutilisable pour structurer les interactions avec le LLM.\n\n**Utilité** :\n• Standardiser les interactions\n• Encapsuler les meilleures pratiques\n• Fournir du contexte structuré\n• Faciliter les workflows complexes\n• Réutiliser les patterns efficaces\n\n**Composants d'un Prompt** :\n• Nom unique\n• Description\n• Arguments (optionnels)\n• Messages (système, utilisateur, assistant)\n\n**Exemples de Prompts** :\n• Code review : Analyser du code avec des critères spécifiques\n• Bug analysis : Diagnostiquer un bug avec contexte\n• Documentation : Générer de la doc structurée\n• Translation : Traduire avec style cohérent\n\nLes Prompts permettent de capturer l'expertise dans des templates réutilisables."
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Structure et méthodes",
+          "text": "**prompts/list** : Lister les prompts disponibles\n\nRequête :\n{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"prompts/list\",\n  \"id\": 1\n}\n\nRéponse :\n{\n  \"jsonrpc\": \"2.0\",\n  \"result\": {\n    \"prompts\": [\n      {\n        \"name\": \"code_review\",\n        \"description\": \"Analyse de code\",\n        \"arguments\": [\n          {\n            \"name\": \"language\",\n            \"description\": \"Langage de programmation\",\n            \"required\": true\n          },\n          {\n            \"name\": \"code\",\n            \"description\": \"Code à analyser\",\n            \"required\": true\n          }\n        ]\n      }\n    ]\n  },\n  \"id\": 1\n}"
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Prompts en Python",
+          "text": "Implémentation avec FastMCP :\n\nfrom fastmcp import FastMCP\nfrom fastmcp.prompts import PromptMessage\n\nmcp = FastMCP(\"Prompt Server\")\n\n@mcp.prompt()\ndef code_review(language: str, code: str) -> list[PromptMessage]:\n    \"\"\"Analyse de code avec bonnes pratiques.\"\"\"\n    return [\n        PromptMessage(\n            role=\"system\",\n            content=f\"\"\"Tu es un expert en {language}. \n            Analyse le code suivant selon ces critères :\n            - Lisibilité et style\n            - Performance\n            - Sécurité\n            - Bonnes pratiques\n            Fournis des suggestions concrètes.\"\"\"\n        ),\n        PromptMessage(\n            role=\"user\",\n            content=f\"Voici le code à analyser :\\n\\n```{language}\\n{code}\\n```\"\n        )\n    ]\n\n@mcp.prompt()\ndef bug_analysis(error_message: str, context: str = \"\") -> list[PromptMessage]:\n    \"\"\"Diagnostic de bug.\"\"\"\n    return [\n        PromptMessage(\n            role=\"system\",\n            content=\"Tu es un expert en debugging. Analyse l'erreur et propose des solutions.\"\n        ),\n        PromptMessage(\n            role=\"user\",\n            content=f\"Erreur: {error_message}\\n\\nContexte: {context}\"\n        )\n    ]\n\n**Utilisation** :\nL'IA peut invoquer ces prompts avec les arguments appropriés."
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Prompts en .NET",
+          "text": "Implémentation en C# :\n\nusing ModelContextProtocol;\nusing ModelContextProtocol.Prompts;\n\n[McpPromptClass]\npublic class DevelopmentPrompts\n{\n    [McpPrompt]\n    [Description(\"Analyse de code avec bonnes pratiques\")]\n    public PromptResponse CodeReview(\n        [Description(\"Langage de programmation\")] string language,\n        [Description(\"Code à analyser\")] string code\n    )\n    {\n        return new PromptResponse\n        {\n            Messages = new[]\n            {\n                new PromptMessage\n                {\n                    Role = \"system\",\n                    Content = $@\"Tu es un expert en {language}.\n                        Analyse le code selon ces critères :\n                        - Lisibilité et style\n                        - Performance\n                        - Sécurité\n                        - Bonnes pratiques\n                        Fournis des suggestions concrètes.\"\n                },\n                new PromptMessage\n                {\n                    Role = \"user\",\n                    Content = $\"Voici le code :\\n\\n```{language}\\n{code}\\n```\"\n                }\n            }\n        };\n    }\n}\n\n**Enregistrement** :\nbuilder.AddPromptClass<DevelopmentPrompts>();"
+        },
+        {
+          "title": "Prompts avancés et bonnes pratiques",
+          "text": "**Prompts avec contexte dynamique** :\n\n@mcp.prompt()\ndef documentation_generator(\n    function_name: str,\n    parameters: str,\n    return_type: str,\n    language: str = \"python\"\n) -> list[PromptMessage]:\n    \"\"\"Génère de la documentation.\"\"\"\n    # Récupérer des exemples depuis une resource\n    examples = get_documentation_examples(language)\n    \n    return [\n        PromptMessage(\n            role=\"system\",\n            content=f\"\"\"Génère une documentation complète.\n            Utilise ce format :\\n{examples}\"\"\"\n        ),\n        PromptMessage(\n            role=\"user\",\n            content=f\"Fonction: {function_name}\\nParamètres: {parameters}\\nRetour: {return_type}\"\n        )\n    ]\n\n**Bonnes pratiques** :\n• Nommer clairement les prompts (snake_case)\n• Documenter l'objectif et les arguments\n• Fournir des exemples dans le prompt système\n• Valider les arguments\n• Limiter la longueur des prompts (< 4000 tokens)\n• Tester avec différents LLMs\n• Versionner les prompts\n• Mesurer l'efficacité (A/B testing)\n• Itérer selon les retours utilisateurs"
         }
       ]
     },
@@ -286,27 +314,31 @@
       "duration": "90 min",
       "description": "Construisez un serveur MCP complet avec toutes les primitives",
       "objectives": [
-        "Objectif 1 du module 10",
-        "Objectif 2 du module 10",
-        "Objectif 3 du module 10",
-        "Objectif 4 du module 10"
+        "Intégrer Tools, Resources et Prompts",
+        "Gérer l'authentification et la sécurité",
+        "Implémenter le logging et monitoring",
+        "Déployer en production"
       ],
       "content": [
         {
-          "title": "Introduction au module 10",
-          "text": "Bienvenue dans le module 10 : Projet complet - Serveur MCP full-stack.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+          "title": "Architecture du projet",
+          "text": "Nous allons créer un serveur MCP de gestion de tâches (Task Manager) complet.\n\n**Fonctionnalités** :\n• Tools : Créer, lire, mettre à jour, supprimer des tâches\n• Resources : Accès aux tâches, statistiques, rapports\n• Prompts : Analyse de productivité, suggestions de priorisation\n\n**Stack technique** :\n• Python avec FastMCP\n• SQLite pour la persistance\n• Logging structuré\n• Tests unitaires\n• Configuration par environnement\n\n**Structure** :\ntask-manager-mcp/\n├── src/\n│   ├── server.py\n│   ├── tools/\n│   ├── resources/\n│   ├── prompts/\n│   ├── database.py\n│   └── models.py\n├── tests/\n├── config/\n├── requirements.txt\n└── README.md"
         },
         {
-          "title": "Concepts clés",
-          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+          "title": "Modèles et base de données",
+          "text": "**models.py** :\n\nfrom dataclasses import dataclass\nfrom datetime import datetime\nfrom enum import Enum\n\nclass TaskStatus(Enum):\n    TODO = \"todo\"\n    IN_PROGRESS = \"in_progress\"\n    DONE = \"done\"\n\nclass TaskPriority(Enum):\n    LOW = \"low\"\n    MEDIUM = \"medium\"\n    HIGH = \"high\"\n\n@dataclass\nclass Task:\n    id: int\n    title: str\n    description: str\n    status: TaskStatus\n    priority: TaskPriority\n    created_at: datetime\n    updated_at: datetime\n    due_date: datetime | None = None\n\n**database.py** :\n\nimport sqlite3\nfrom contextlib import contextmanager\n\nclass Database:\n    def __init__(self, db_path: str):\n        self.db_path = db_path\n        self._init_db()\n    \n    def _init_db(self):\n        with self.get_connection() as conn:\n            conn.execute('''CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY,\n                title TEXT NOT NULL,\n                description TEXT,\n                status TEXT NOT NULL,\n                priority TEXT NOT NULL,\n                created_at TIMESTAMP,\n                updated_at TIMESTAMP,\n                due_date TIMESTAMP\n            )''')\n    \n    @contextmanager\n    def get_connection(self):\n        conn = sqlite3.connect(self.db_path)\n        try:\n            yield conn\n            conn.commit()\n        finally:\n            conn.close()"
         },
         {
-          "title": "Mise en pratique",
-          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+          "title": "Implémentation des Tools",
+          "text": "**tools/task_tools.py** :\n\nfrom fastmcp import FastMCP\nfrom ..models import Task, TaskStatus, TaskPriority\nfrom ..database import Database\nimport logging\n\nlogger = logging.getLogger(__name__)\n\nclass TaskTools:\n    def __init__(self, mcp: FastMCP, db: Database):\n        self.mcp = mcp\n        self.db = db\n        self._register_tools()\n    \n    def _register_tools(self):\n        @self.mcp.tool()\n        def create_task(\n            title: str,\n            description: str = \"\",\n            priority: str = \"medium\",\n            due_date: str | None = None\n        ) -> dict:\n            \"\"\"Crée une nouvelle tâche.\"\"\"\n            logger.info(f\"Creating task: {title}\")\n            \n            with self.db.get_connection() as conn:\n                cursor = conn.execute(\n                    '''INSERT INTO tasks \n                       (title, description, status, priority, created_at, updated_at, due_date)\n                       VALUES (?, ?, ?, ?, datetime('now'), datetime('now'), ?)\n                    ''',\n                    (title, description, TaskStatus.TODO.value, priority, due_date)\n                )\n                task_id = cursor.lastrowid\n            \n            return {\"id\": task_id, \"title\": title, \"status\": \"todo\"}\n        \n        @self.mcp.tool()\n        def update_task_status(task_id: int, status: str) -> dict:\n            \"\"\"Met à jour le statut d'une tâche.\"\"\"\n            logger.info(f\"Updating task {task_id} to {status}\")\n            \n            with self.db.get_connection() as conn:\n                conn.execute(\n                    \"UPDATE tasks SET status = ?, updated_at = datetime('now') WHERE id = ?\",\n                    (status, task_id)\n                )\n            \n            return {\"id\": task_id, \"status\": status}\n        \n        @self.mcp.tool()\n        def delete_task(task_id: int) -> dict:\n            \"\"\"Supprime une tâche.\"\"\"\n            logger.info(f\"Deleting task {task_id}\")\n            \n            with self.db.get_connection() as conn:\n                conn.execute(\"DELETE FROM tasks WHERE id = ?\", (task_id,))\n            \n            return {\"id\": task_id, \"deleted\": True}"
         },
         {
-          "title": "Résumé et prochaines étapes",
-          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+          "title": "Resources et Prompts",
+          "text": "**resources/task_resources.py** :\n\n@mcp.resource(\"tasks://all\")\ndef get_all_tasks() -> str:\n    \"\"\"Liste toutes les tâches.\"\"\"\n    with db.get_connection() as conn:\n        cursor = conn.execute(\"SELECT * FROM tasks ORDER BY created_at DESC\")\n        tasks = cursor.fetchall()\n    return json.dumps([dict(zip([col[0] for col in cursor.description], task)) for task in tasks], indent=2)\n\n@mcp.resource(\"tasks://stats\")\ndef get_statistics() -> str:\n    \"\"\"Statistiques des tâches.\"\"\"\n    with db.get_connection() as conn:\n        stats = {\n            \"total\": conn.execute(\"SELECT COUNT(*) FROM tasks\").fetchone()[0],\n            \"todo\": conn.execute(\"SELECT COUNT(*) FROM tasks WHERE status = 'todo'\").fetchone()[0],\n            \"in_progress\": conn.execute(\"SELECT COUNT(*) FROM tasks WHERE status = 'in_progress'\").fetchone()[0],\n            \"done\": conn.execute(\"SELECT COUNT(*) FROM tasks WHERE status = 'done'\").fetchone()[0]\n        }\n    return json.dumps(stats, indent=2)\n\n**prompts/productivity_prompts.py** :\n\n@mcp.prompt()\ndef analyze_productivity(period: str = \"week\") -> list[PromptMessage]:\n    \"\"\"Analyse la productivité.\"\"\"\n    # Récupérer les stats depuis la resource\n    stats = get_statistics()\n    tasks = get_all_tasks()\n    \n    return [\n        PromptMessage(\n            role=\"system\",\n            content=\"Analyse la productivité et fournis des recommandations.\"\n        ),\n        PromptMessage(\n            role=\"user\",\n            content=f\"Statistiques ({period}) :\\n{stats}\\n\\nTâches :\\n{tasks}\"\n        )\n    ]"
+        },
+        {
+          "title": "Configuration, tests et déploiement",
+          "text": "**Configuration (config/config.py)** :\n\nimport os\nfrom dataclasses import dataclass\n\n@dataclass\nclass Config:\n    db_path: str\n    log_level: str\n    environment: str\n\ndef load_config() -> Config:\n    return Config(\n        db_path=os.getenv(\"DB_PATH\", \"tasks.db\"),\n        log_level=os.getenv(\"LOG_LEVEL\", \"INFO\"),\n        environment=os.getenv(\"ENVIRONMENT\", \"development\")\n    )\n\n**Tests (tests/test_tools.py)** :\n\nimport pytest\nfrom src.database import Database\nfrom src.tools.task_tools import TaskTools\n\n@pytest.fixture\ndef db():\n    db = Database(\":memory:\")\n    yield db\n\ndef test_create_task(db):\n    # Test de création de tâche\n    pass\n\n**Déploiement** :\n\n# Docker\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY src/ ./src/\nCMD [\"python\", \"-m\", \"src.server\"]\n\n# Ou systemd service\n[Unit]\nDescription=MCP Task Manager\n\n[Service]\nExecStart=/usr/bin/python3 /opt/mcp-task-manager/src/server.py\nRestart=always\n\n[Install]\nWantedBy=multi-user.target"
         }
       ]
     }
