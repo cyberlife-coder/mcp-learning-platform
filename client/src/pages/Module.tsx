@@ -1,16 +1,11 @@
+import { useEffect, useState } from "react";
 import { useRoute, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { BookOpen, Clock, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
+import MermaidDiagram from "@/components/MermaidDiagram";
 import { Progress } from "@/components/ui/progress";
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  BookOpen, 
-  Clock,
-  CheckCircle2
-} from "lucide-react";
-import { useEffect, useState } from "react";
 
 interface ModuleData {
   id: number;
@@ -158,7 +153,26 @@ export default function Module() {
                 <CardTitle>{section.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground whitespace-pre-line">{section.text}</p>
+                {section.text.includes('```mermaid') ? (
+                  <>
+                    {section.text.split('```mermaid').map((part, i) => {
+                      if (i === 0) {
+                        return part && <p key={i} className="text-muted-foreground whitespace-pre-line mb-4">{part}</p>;
+                      }
+                      const [diagram, ...rest] = part.split('```');
+                      return (
+                        <div key={i}>
+                          <MermaidDiagram chart={diagram.trim()} />
+                          {rest.length > 0 && rest.join('```').trim() && (
+                            <p className="text-muted-foreground whitespace-pre-line mt-4">{rest.join('```')}</p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </>
+                ) : (
+                  <p className="text-muted-foreground whitespace-pre-line">{section.text}</p>
+                )}
               </CardContent>
             </Card>
           ))}
