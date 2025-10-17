@@ -1,0 +1,227 @@
+{
+  "python": [
+    {
+      "id": "python-01",
+      "title": "Serveur Basique",
+      "description": "Serveur MCP minimal avec tools Echo simples",
+      "level": "débutant",
+      "duration": "15 min",
+      "path": "/examples/python/01-basic-server",
+      "files": [
+        "server.py",
+        "README.md"
+      ],
+      "concepts": [
+        "FastMCP",
+        "Décorateur @mcp.tool()",
+        "Transport STDIO",
+        "Type hints",
+        "Docstrings"
+      ],
+      "tools": [
+        "echo",
+        "reverse_echo",
+        "uppercase"
+      ]
+    },
+    {
+      "id": "python-02",
+      "title": "Serveur Météo",
+      "description": "Serveur avec appels API externes (National Weather Service)",
+      "level": "intermédiaire",
+      "duration": "30 min",
+      "path": "/examples/python/02-weather-server",
+      "files": [
+        "server.py",
+        "README.md"
+      ],
+      "concepts": [
+        "Appels API asynchrones",
+        "Gestion d'erreurs",
+        "Formatage de données",
+        "httpx",
+        "async/await"
+      ],
+      "tools": [
+        "get_alerts",
+        "get_forecast"
+      ]
+    },
+    {
+      "id": "python-03",
+      "title": "Serveur Calculatrice",
+      "description": "Serveur avec opérations mathématiques avancées",
+      "level": "intermédiaire",
+      "duration": "20 min",
+      "path": "/examples/python/03-calculator-server",
+      "files": [
+        "server.py",
+        "README.md"
+      ],
+      "concepts": [
+        "Validation des paramètres",
+        "Gestion d'exceptions",
+        "Types numériques",
+        "Opérations complexes"
+      ],
+      "tools": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "square_root"
+      ]
+    },
+    {
+      "id": "python-04",
+      "title": "Gestionnaire de Tâches",
+      "description": "Serveur complet avec Tools, Resources et Prompts",
+      "level": "avancé",
+      "duration": "60 min",
+      "path": "/examples/python/04-task-manager",
+      "files": [
+        "server.py",
+        "README.md"
+      ],
+      "concepts": [
+        "Tools multiples",
+        "Resources",
+        "Prompts",
+        "Stockage de données",
+        "Architecture complète"
+      ],
+      "tools": [
+        "create_task",
+        "list_tasks",
+        "update_task",
+        "delete_task"
+      ],
+      "resources": [
+        "task_list",
+        "task_schema"
+      ],
+      "prompts": [
+        "task_summary",
+        "task_report"
+      ]
+    }
+  ],
+  "dotnet": [
+    {
+      "id": "dotnet-01",
+      "title": "Serveur Basique",
+      "description": "Serveur MCP minimal en C# avec tools Echo",
+      "level": "débutant",
+      "duration": "15 min",
+      "path": "/examples/dotnet/01-basic-server",
+      "files": [
+        "Program.cs",
+        "BasicServer.csproj",
+        "README.md"
+      ],
+      "concepts": [
+        "MCP C# SDK",
+        "Attributs [McpServerTool]",
+        "Transport STDIO",
+        "Logging stderr",
+        "Host Builder"
+      ],
+      "tools": [
+        "Echo",
+        "ReverseEcho",
+        "Uppercase",
+        "Lowercase",
+        "CountWords"
+      ]
+    },
+    {
+      "id": "dotnet-02",
+      "title": "Serveur Monkey",
+      "description": "Serveur avec appel API externe et injection de dépendances",
+      "level": "intermédiaire",
+      "duration": "30 min",
+      "path": "/examples/dotnet/02-monkey-server",
+      "files": [
+        "Program.cs",
+        "MonkeyServer.csproj",
+        "README.md"
+      ],
+      "concepts": [
+        "HttpClient",
+        "Injection de dépendances",
+        "JSON serialization",
+        "Async/await",
+        "Service pattern"
+      ],
+      "tools": [
+        "GetAllMonkeys",
+        "GetMonkeyByName",
+        "SearchMonkeysByLocation",
+        "CountMonkeys"
+      ]
+    },
+    {
+      "id": "dotnet-03",
+      "title": "Serveur Base de Données",
+      "description": "Serveur avec Entity Framework Core et SQLite",
+      "level": "intermédiaire",
+      "duration": "40 min",
+      "path": "/examples/dotnet/03-database-server",
+      "files": [
+        "Program.cs",
+        "DatabaseServer.csproj",
+        "README.md"
+      ],
+      "concepts": [
+        "Entity Framework Core",
+        "SQLite",
+        "Migrations",
+        "CRUD operations",
+        "DbContext"
+      ],
+      "tools": [
+        "CreateRecord",
+        "ReadRecord",
+        "UpdateRecord",
+        "DeleteRecord",
+        "ListRecords"
+      ]
+    },
+    {
+      "id": "dotnet-04",
+      "title": "Gestionnaire de Tâches",
+      "description": "Serveur complet avec Tools, Resources et Prompts",
+      "level": "avancé",
+      "duration": "60 min",
+      "path": "/examples/dotnet/04-task-manager",
+      "files": [
+        "Program.cs",
+        "TaskManager.csproj",
+        "README.md"
+      ],
+      "concepts": [
+        "Architecture complète",
+        "Tools multiples",
+        "Resources",
+        "Prompts",
+        "Design patterns"
+      ],
+      "tools": [
+        "CreateTask",
+        "ListTasks",
+        "UpdateTask",
+        "DeleteTask"
+      ],
+      "resources": [
+        "TaskList",
+        "TaskSchema"
+      ],
+      "prompts": [
+        "TaskSummary",
+        "TaskReport"
+      ]
+    }
+  ]
+}
+
