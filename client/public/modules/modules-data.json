@@ -29,28 +29,6 @@
           "title": "Architecture simplifiée",
           "text": "Le MCP suit une architecture client-serveur simple :\n\n**MCP Host** (Application IA)\n    ↓\n**MCP Client** (Connecteur)\n    ↓\n**MCP Server** (Fournisseur de contexte)\n\nL'application IA (host) crée un client pour chaque serveur auquel elle se connecte. Chaque client maintient une connexion dédiée 1:1 avec son serveur correspondant.\n\nCette architecture permet à une application IA de se connecter simultanément à plusieurs sources de données et outils différents."
         }
-      ],
-      "quiz": [
-        {
-          "question": "À quoi peut-on comparer le MCP ?",
-          "options": [
-            "Un port USB-C pour les applications IA",
-            "Un langage de programmation",
-            "Une base de données",
-            "Un framework web"
-          ],
-          "correct": 0
-        },
-        {
-          "question": "Quel est le principal avantage du MCP pour les développeurs ?",
-          "options": [
-            "Il permet de créer des sites web",
-            "Il réduit le temps de développement et la complexité",
-            "Il remplace Python",
-            "Il génère du code automatiquement"
-          ],
-          "correct": 1
-        }
       ]
     },
     {
@@ -82,30 +60,255 @@
           "title": "Les primitives client",
           "text": "Les clients MCP peuvent exposer des primitives pour enrichir les interactions :\n\n**1. Sampling**\nPermet aux serveurs de demander des complétions LLM au client.\nUtile pour rester indépendant du modèle.\nMéthode : sampling/complete\n\n**2. Elicitation**\nPermet aux serveurs de demander informations additionnelles aux utilisateurs.\nUtile pour confirmation d'actions.\nMéthode : elicitation/request\n\n**3. Logging**\nPermet aux serveurs d'envoyer logs aux clients pour debug/monitoring.\n\nCes primitives permettent aux serveurs de construire des interactions plus riches sans dépendre d'un modèle IA spécifique."
         }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Le protocole JSON-RPC 2.0",
+      "level": "Intermédiaire",
+      "duration": "25 min",
+      "description": "Maîtrisez le protocole de communication JSON-RPC 2.0 utilisé par MCP",
+      "objectives": [
+        "Objectif 1 du module 3",
+        "Objectif 2 du module 3",
+        "Objectif 3 du module 3",
+        "Objectif 4 du module 3"
       ],
-      "quiz": [
+      "content": [
         {
-          "question": "Combien de clients MCP un host crée-t-il pour chaque serveur ?",
-          "options": [
-            "Aucun",
-            "Un seul (relation 1:1)",
-            "Plusieurs",
-            "Cela dépend du serveur"
-          ],
-          "correct": 1
+          "title": "Introduction au module 3",
+          "text": "Bienvenue dans le module 3 : Le protocole JSON-RPC 2.0.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
         },
         {
-          "question": "Quelle couche gère le protocole JSON-RPC 2.0 ?",
-          "options": [
-            "Transport Layer",
-            "Data Layer",
-            "Application Layer",
-            "Network Layer"
-          ],
-          "correct": 1
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Transport Layer - STDIO et HTTP",
+      "level": "Intermédiaire",
+      "duration": "20 min",
+      "description": "Apprenez les mécanismes de transport STDIO et HTTP",
+      "objectives": [
+        "Objectif 1 du module 4",
+        "Objectif 2 du module 4",
+        "Objectif 3 du module 4",
+        "Objectif 4 du module 4"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 4",
+          "text": "Bienvenue dans le module 4 : Transport Layer - STDIO et HTTP.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Primitive Tools - Théorie",
+      "level": "Intermédiaire",
+      "duration": "25 min",
+      "description": "Explorez en profondeur la primitive Tools et son fonctionnement",
+      "objectives": [
+        "Objectif 1 du module 5",
+        "Objectif 2 du module 5",
+        "Objectif 3 du module 5",
+        "Objectif 4 du module 5"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 5",
+          "text": "Bienvenue dans le module 5 : Primitive Tools - Théorie.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Tools - Pratique Python",
+      "level": "Pratique",
+      "duration": "45 min",
+      "description": "Créez vos premiers serveurs MCP en Python avec FastMCP",
+      "objectives": [
+        "Objectif 1 du module 6",
+        "Objectif 2 du module 6",
+        "Objectif 3 du module 6",
+        "Objectif 4 du module 6"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 6",
+          "text": "Bienvenue dans le module 6 : Tools - Pratique Python.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Tools - Pratique .NET",
+      "level": "Pratique",
+      "duration": "45 min",
+      "description": "Développez des serveurs MCP professionnels en .NET Core",
+      "objectives": [
+        "Objectif 1 du module 7",
+        "Objectif 2 du module 7",
+        "Objectif 3 du module 7",
+        "Objectif 4 du module 7"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 7",
+          "text": "Bienvenue dans le module 7 : Tools - Pratique .NET.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Primitive Resources",
+      "level": "Intermédiaire",
+      "duration": "40 min",
+      "description": "Implémentez des Resources pour exposer des données contextuelles",
+      "objectives": [
+        "Objectif 1 du module 8",
+        "Objectif 2 du module 8",
+        "Objectif 3 du module 8",
+        "Objectif 4 du module 8"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 8",
+          "text": "Bienvenue dans le module 8 : Primitive Resources.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Primitive Prompts",
+      "level": "Intermédiaire",
+      "duration": "40 min",
+      "description": "Créez des Prompts réutilisables pour structurer les interactions",
+      "objectives": [
+        "Objectif 1 du module 9",
+        "Objectif 2 du module 9",
+        "Objectif 3 du module 9",
+        "Objectif 4 du module 9"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 9",
+          "text": "Bienvenue dans le module 9 : Primitive Prompts.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Projet complet - Serveur MCP full-stack",
+      "level": "Avancé",
+      "duration": "90 min",
+      "description": "Construisez un serveur MCP complet avec toutes les primitives",
+      "objectives": [
+        "Objectif 1 du module 10",
+        "Objectif 2 du module 10",
+        "Objectif 3 du module 10",
+        "Objectif 4 du module 10"
+      ],
+      "content": [
+        {
+          "title": "Introduction au module 10",
+          "text": "Bienvenue dans le module 10 : Projet complet - Serveur MCP full-stack.\n\nCe module vous permettra de maîtriser les concepts essentiels présentés ici."
+        },
+        {
+          "title": "Concepts clés",
+          "text": "Dans cette section, nous allons explorer les concepts fondamentaux nécessaires à la compréhension de ce module.\n\nChaque concept sera illustré avec des exemples pratiques."
+        },
+        {
+          "title": "Mise en pratique",
+          "text": "Maintenant que vous avez compris la théorie, passons à la pratique.\n\nVous allez apprendre à implémenter ces concepts dans vos propres projets."
+        },
+        {
+          "title": "Résumé et prochaines étapes",
+          "text": "Félicitations ! Vous avez terminé ce module.\n\nVous êtes maintenant prêt à passer au module suivant pour approfondir vos connaissances."
         }
       ]
     }
   ]
 }
-
